@@ -1,0 +1,9 @@
+/* ---------- export / misc ---------- */
+const CSV={orders:()=>['Order,Date,Customer,Phone,City,Items,Total,Payment,Paid,Status,Courier,Tracking',...orders.map(o=>{const c=cust(o.cid);return [o.id,o.date.toLocaleDateString('en-CA'),c.name,c.phone,c.city,o.items.length,o.total,o.pay,o.paid?'Yes':'No',o.status,o.courier,o.track].map(cq).join(',')})],
+ products:()=>['SKU,Name,Category,Price,Sale price,Stock,Sold,Status,Warehouse',...products.map(p=>[p.sku,p.name,CATS[p.cat][0],p.price,p.sale||'',p.stock,p.sold,p.status,p.wh].map(cq).join(','))],
+ customers:()=>['Name,Phone,Email,City,Orders,Spent,Segment',...customers.map(c=>[c.name,c.phone,c.email,c.city,c.orders,c.spent,seg(c)].map(cq).join(','))]};
+const copy=(t,m)=>{try{navigator.clipboard.writeText(t).then(()=>toast(m),()=>toast('Select the text and copy it manually'))}catch(e){toast('Select the text and copy it manually')}};
+function gsearch(q){const box=$('#sres');q=q.trim().toLowerCase().replace('#','');if(!q){box.classList.remove('open');return}
+  const o=orders.filter(x=>String(x.id).includes(q)||cust(x.cid).name.toLowerCase().includes(q)).slice(0,4),p=products.filter(x=>x.name.toLowerCase().includes(q)||x.sku.toLowerCase().includes(q)).slice(0,4),c=customers.filter(x=>x.name.toLowerCase().includes(q)||x.phone.includes(q)).slice(0,4);
+  box.innerHTML=(o.length?'<div class="gh">Orders</div>'+o.map(x=>`<button data-a="order" data-v="${x.id}"><b>#${x.id}</b> ${esc(cust(x.cid).name)} ${badge(x.status)}</button>`).join(''):'')+(p.length?'<div class="gh">Products</div>'+p.map(x=>`<button data-a="editProduct" data-v="${x.id}">${thumb(x)} ${esc(x.name)}</button>`).join(''):'')+(c.length?'<div class="gh">Customers</div>'+c.map(x=>`<button data-a="cust" data-v="${x.id}">${esc(x.name)} <span class="sub">${esc(x.phone)}</span></button>`).join(''):'')||'<div class="gh" style="padding:12px">No results</div>';
+  box.classList.add('open')}
