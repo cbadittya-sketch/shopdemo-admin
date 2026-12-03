@@ -1,0 +1,53 @@
+/* ---------- region presets: everything market-specific lives here ---------- */
+const REGIONS={
+ intl:{key:'intl',label:'International (USD)',sym:'$',dec:2,loc:'en-US',tz:'America/New_York (GMT−5)',taxLabel:'Tax included',tax:8,vip:600,free:150,voucherMax:50,
+  store:{name:'ShopDemo',email:'support@shopdemo.com',phone:'+1 (212) 555-0147',addr:'214 Spring St, New York, NY 10012'},
+  cats:[['Men','#2f5d50'],['Women','#a5466a'],['Electronics','#2f5fbf'],['Home & Kitchen','#9a6a2c'],['Beauty','#7f4aa0'],['Pantry','#4f7f34'],['Kids','#c8643a']],
+  p0:[['Organic Cotton Oxford Shirt',0,68,58,'shirt',9],['Slim Fit Stretch Jeans',0,89,0,'jeans',7],['Essential Crew Tee (2-pack)',0,38,32,'tee',10],['Silk Wrap Midi Dress',1,180,159,'saree',3],['Linen Day Dress',1,98,84,'dress',8],['Leather Tote Bag',1,145,0,'bag',4],['Wireless Earbuds Pro',2,149,129,'earbuds',9],['Smart Watch S8',2,249,219,'watch',5],['20,000 mAh Power Bank',2,59,0,'powerbank',6],['Mini Bluetooth Speaker',2,49,42,'speaker',5],['Cast Iron Skillet 10"',3,45,0,'pan',5],['Gooseneck Electric Kettle',3,79,69,'kettle',6],['Linen Bedding Set (Queen)',3,189,159,'bedsheet',5],['Vitamin C Serum 30 ml',4,36,29,'serum',8],['Argan Hair Oil 100 ml',4,24,0,'oil',7],['Matte Lipstick Trio',4,32,26,'lipstick',6],['Single-Origin Coffee 12 oz',5,18,0,'rice',9],['Extra Virgin Olive Oil 500 ml',5,16,0,'oil',8],['Ceremonial Matcha Tin',5,28,24,'tea',7],['Kids Rain Jacket',6,42,0,'raincoat',2],['Building Blocks 300 pcs',6,39,32,'blocks',4],['Everyday Backpack',6,65,0,'backpack',5],['Running Shoes – Grey',0,129,109,'shoe',6],['Stoneware Dinner Set 16 pc',3,159,139,'plate',2],['Silk Scarf – Rose',1,59,49,'saree',4],['Leather Sandals',0,79,0,'shoe',4],['Pour-Over Coffee Kettle',3,54,46,'kettle',3],['Eau de Parfum 50 ml',4,88,76,'serum',4],['Granola 16 oz',5,9,0,'rice',6],['Baby Lotion 8 oz',6,14,0,'oil',4],['USB-C Fast Charger 30W',2,29,24,'powerbank',6],['Toddler Tee Set',6,26,0,'tee',3]],
+  names:[[['James','Michael','David','Daniel','Ethan','Noah','Liam','Lucas','Mateo','Ryan','Jason','Kevin','Omar','Arjun','Wei','Marcus'],['Smith','Johnson','Brown','Garcia','Miller','Davis','Lopez','Wilson','Anderson','Lee','Nguyen','Patel','Kim','Clark']],[['Emma','Olivia','Sophia','Ava','Mia','Isabella','Chloe','Grace','Hannah','Zoe','Priya','Mei','Aisha','Lucia','Sarah','Natalie'],['Smith','Johnson','Brown','Garcia','Miller','Davis','Lopez','Wilson','Anderson','Lee','Nguyen','Patel','Kim','Clark']]],
+  cities:[['New York',22,0],['Brooklyn',8,0],['Jersey City',4,0],['Boston',6,1],['Philadelphia',5,1],['Chicago',7,1],['Austin',5,1],['Houston',5,1],['Miami',5,1],['Atlanta',4,1],['Denver',4,1],['Seattle',5,1],['San Francisco',6,1],['Los Angeles',9,1],['Honolulu',1,2],['Anchorage',1,2]],
+  zones:[{name:'New York metro',fee:4.95,kg:1.5,days:'1–2 days'},{name:'Continental US',fee:7.95,kg:2,days:'3–5 days'},{name:'Alaska & Hawaii',fee:19.95,kg:4,days:'5–8 days'}],
+  addr:()=>`${ri(10,980)} ${pick(['Maple','Oak','Cedar','Park','Lake','Hill','Pine','Elm','Bedford','Grand'])} ${pick(['St','Ave','Rd','Blvd'])}${R()<.5?', Apt '+ri(1,24):''}`,
+  phone:()=>`+1 (${pick([212,646,718,917,312,415,512,305,206,617])}) 555-${String(ri(100,9999)).padStart(4,'0')}`,phoneRe:/^\+?1?[\s(-]*\d{3}[\s)-]*\d{3}[\s-]*\d{4}$/,phoneHint:'Enter a 10-digit US phone number.',phonePh:'(212) 555-0147',
+  pay:[['Card (Stripe)',58,.029,'card'],['PayPal',18,.034,'wallet'],['Apple Pay',16,.029,'wallet'],['Klarna',8,.049,'bnpl']],cod:null,
+  posPay:[['Card (POS)',72,.026],['Cash (POS)',20,0],['Apple Pay',8,.026]],posCash:'Cash (POS)',
+  couriers:[['UPS',40,'1Z'],['FedEx',32,'78'],['USPS',23,'94'],['DHL',5,'JD']],
+  gateways:[['Stripe (cards)','2.9% + 30¢',true],['PayPal','3.49%',true],['Apple Pay','2.9%',true],['Klarna','4.99%',true],['Shop Pay','2.9%',false]],
+  wh:['New Jersey warehouse','Los Angeles hub'],social:'Instagram shop',outlet:'SoHo Store',outletAddr:'POS · Spring St, New York',site:'shopdemo.com',socialUrl:'instagram.com/shopdemo',
+  coupons:[['WINTER20','Percent',20,100,400,30,-25,true,''],['FREESHIP','Free shipping',0,50,0,95,-60,true,''],['WELCOME15','Percent',15,40,800,95,-90,true,'new'],['PAYPAL10','Percent',10,60,300,45,-12,true,'PayPal'],['SUMMER30','Percent',30,150,150,95,40,false,'']],
+  sales:[['Black Friday',30,6,3,[0,1,2,3,4,5,6],2.3],['Winter Flash Sale',25,1,-2,[0,1,6],1.3],['Holiday Gift Event',15,-10,-20,[0,1,2,3,4,5,6],1]],
+  banners:[['Winter edit – 25% off women, men and kids','Home hero','sale:Winter Flash Sale'],['PayPal: extra 10% with PAYPAL10','Home hero','coupon:PAYPAL10'],['Free shipping with code FREESHIP','Top strip','coupon:FREESHIP'],['New arrivals: Electronics','Category page','none']],
+  staff:['Alex Morgan','Priya Shah','Daniel Kim','Sofia Martinez','Liam Carter','Emma Wilson'],
+  payouts:['Chase ••4417','PayPal ••ops@'],plans:[29,79,249],planNames:['Starter','Growth','Scale'],
+  walkin:'Walk-in',vipLabel:'VIP'},
+ bd:{key:'bd',label:'Bangladesh (BDT)',sym:'৳',dec:0,loc:'en-IN',tz:'Asia/Dhaka (GMT+6)',taxLabel:'VAT included',tax:5,vip:15000,free:5000,voucherMax:500,
+  store:{name:'ShopDemo BD',email:'support@shopdemo.com.bd',phone:'09612-000000',addr:'Tejgaon I/A, Dhaka 1208'},
+  cats:[["Men's Fashion",'#2f6f55'],["Women's Fashion",'#b0476a'],['Electronics','#2d5fb8'],['Home & Kitchen','#a8661c'],['Beauty','#8d3fa0'],['Grocery','#4c8a2a'],['Kids & Toys','#d0602e']],
+  p0:[['Cotton Panjabi – Classic White',0,1850,1590,'shirt',9],['Slim Fit Denim Jeans',0,2200,0,'jeans',7],['Polo T-Shirt (Pack of 2)',0,1290,990,'tee',10],['Jamdani Saree – Teal',1,6500,5800,'saree',3],['Three-Piece Lawn Set',1,3200,2750,'dress',8],['Leather Tote Bag',1,2900,0,'bag',4],['Wireless Earbuds Pro',2,3490,2990,'earbuds',9],['Smart Watch S8',2,5990,4990,'watch',5],['20000mAh Power Bank',2,2450,0,'powerbank',6],['Bluetooth Speaker Mini',2,1650,1390,'speaker',5],['Non-stick Fry Pan 26cm',3,1450,0,'pan',5],['Electric Kettle 1.8L',3,1990,1690,'kettle',6],['Cotton Bedsheet Set (King)',3,2650,2200,'bedsheet',5],['Vitamin C Face Serum',4,1150,950,'serum',8],['Herbal Hair Oil 200ml',4,450,0,'oil',7],['Matte Lipstick Set',4,1350,1100,'lipstick',6],['Miniket Rice 5kg',5,420,0,'rice',9],['Mustard Oil 1L',5,310,0,'oil',8],['Premium Tea 400g',5,380,340,'tea',7],['Kids Raincoat',6,890,0,'raincoat',2],['Building Blocks 120pcs',6,1590,1290,'blocks',4],['School Backpack',6,1250,0,'backpack',5],['Running Shoes – Grey',0,3990,3490,'shoe',6],['Ceramic Dinner Set 24pc',3,4800,4200,'plate',2],['Silk Scarf – Rose',1,1200,990,'saree',4],['Leather Sandals',0,1890,0,'shoe',4],['Rice Cooker 1.8L',3,3290,2890,'kettle',3],['Oud Perfume 50ml',4,2200,1850,'serum',4],['Red Lentils 1kg',5,150,0,'rice',6],['Baby Lotion 200ml',6,520,0,'oil',4],['25W Fast Charger',2,990,790,'powerbank',6],['Toddler T-Shirt Set',6,750,0,'tee',3]],
+  names:[[['Rafiq','Tanvir','Sabbir','Arif','Imran','Rakib','Mehedi','Kamal','Fahad','Sakib','Rezaul','Ashik','Zahid','Naeem','Jubayer','Tamim','Habib','Mahmud'],['Ahmed','Hasan','Rahman','Hossain','Islam','Kabir','Chowdhury','Karim','Uddin','Khan','Talukder','Sarker','Alam']],[['Nusrat','Farzana','Sumaiya','Tania','Shirin','Lamia','Rumana','Nadia','Anika','Tasnim','Moushumi','Sadia','Farhana','Sharmin','Nabila','Sabrina'],['Akter','Sultana','Begum','Jahan','Parvin','Islam','Rahman','Chowdhury','Khan','Haque']],[['Shuvo','Arnab','Sourav','Pritom','Ankur','Dipto','Joy'],['Das','Saha','Roy','Biswas','Sen','Dey','Ghosh','Paul']],[['Puja','Priyanka','Joya','Mitu','Tithi','Ananya','Rupa'],['Das','Saha','Roy','Biswas','Sen','Dey','Ghosh','Paul']]],
+  cities:[['Dhaka',34,0],['Gazipur',6,1],['Narayanganj',5,1],['Chattogram',12,2],['Sylhet',5,2],['Khulna',4,2],['Rajshahi',4,2],['Cumilla',4,2],['Bogura',3,2],['Mymensingh',3,2]],
+  zones:[{name:'Inside Dhaka',fee:60,kg:15,days:'1–2 days'},{name:'Dhaka suburbs',fee:100,kg:20,days:'2–3 days'},{name:'Outside Dhaka',fee:120,kg:25,days:'3–5 days'}],
+  addr:()=>`House ${ri(2,120)}, Road ${ri(1,28)}`,
+  phone:()=>'01'+pick([3,4,5,6,7,8,9])+ri(10000000,99999999),phoneRe:/^01\d{9}$/,phoneHint:'Enter an 11-digit mobile number starting with 01.',phonePh:'01XXXXXXXXX',
+  pay:[['bKash',38,.015,'wallet'],['Cash on delivery',34,0,'cod'],['Nagad',14,.014,'wallet'],['Card (SSLCommerz)',14,.025,'card']],cod:'Cash on delivery',
+  posPay:[['Cash (POS)',60,0],['bKash',25,.015],['Card (SSLCommerz)',15,.025]],posCash:'Cash (POS)',
+  couriers:[['Pathao',40,'PA'],['Steadfast',35,'ST'],['RedX',20,'RE'],['Paperfly',5,'PF']],
+  gateways:[['bKash','1.5%',true],['Nagad','1.4%',true],['Rocket','1.8%',false],['SSLCommerz (cards)','2.5%',true],['Cash on delivery','1% courier',true]],
+  wh:['Tejgaon warehouse','Chattogram hub'],social:'Facebook shop',outlet:'Gulshan Outlet',outletAddr:'POS · Gulshan 1, Dhaka',site:'shopdemo.com.bd',socialUrl:'facebook.com/shopdemo',
+  coupons:[['WINTER20','Percent',20,1500,400,30,-25,true,''],['FREESHIP','Free shipping',0,999,0,95,-60,true,''],['NEW150','Fixed',150,800,500,95,-90,true,'new'],['BKASH10','Percent',10,1000,300,45,-12,true,'bKash'],['EID500','Fixed',500,5000,100,95,40,false,'']],
+  sales:[['11.11 Mega Sale',30,22,20,[0,1,2,3,4,5,6],1.8],['Winter Flash Sale',25,1,-2,[0,1,6],1.3],['Victory Day Deals',16,-13,-16,[0,1,2,3,4,5,6],1]],
+  banners:[['Winter collection – 25% off kids and fashion','Home hero','sale:Winter Flash Sale'],['bKash: extra 10% off with BKASH10','Home hero','coupon:BKASH10'],['Free delivery with code FREESHIP','Top strip','coupon:FREESHIP'],['New arrivals: Electronics','Category page','none']],
+  staff:['Rashed Khan','Nadia Rahman','Hasib Ali','Priya Sen','Jamil Khan','Ruma Akter'],
+  payouts:['City Bank ••2281','bKash merchant ••8890'],plans:[990,2500,7500],planNames:['Starter','Business','Enterprise'],
+  walkin:'Walk-in',vipLabel:'VIP'}
+};
+let REG=REGIONS.bd;try{const k=localStorage.getItem('sd_region');if(REGIONS[k])REG=REGIONS[k]}catch(e){}
+const mr=x=>REG.dec?Math.round(x*100)/100:Math.round(x);
+const tk=n=>{const v=REG.dec?Math.round(n*100)/100:Math.round(n),neg=v<0;return (neg?'−':'')+REG.sym+Math.abs(v).toLocaleString(REG.loc,REG.dec?{minimumFractionDigits:2,maximumFractionDigits:2}:{})};
+const tk0=n=>REG.sym+Math.round(n).toLocaleString(REG.loc);
+const fd=d=>d.toLocaleDateString(REG.loc=='en-US'?'en-US':'en-GB',{day:'numeric',month:'short'});
+const ft=d=>d.toLocaleTimeString(REG.loc=='en-US'?'en-US':'en-GB',{hour:'numeric',minute:'2-digit'});
+const payFee=p=>{const x=[...REG.pay,...REG.posPay].find(y=>y[0]==p);return x?x[2]:0};
+const isCOD=p=>!!REG.cod&&p==REG.cod;
+const STAFF=REG.staff;
+const K=REG.key=='intl'?.04:1,rk=x=>REG.dec?Math.max(5,Math.round(x*K/5)*5):x; // scale round BDT amounts to the region
