@@ -1,0 +1,10 @@
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const pick=a=>a[Math.floor(R()*a.length)], ri=(a,b)=>a+Math.floor(R()*(b-a+1));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=new Date();
+const dAgo=n=>{const d=new Date(today);d.setDate(d.getDate()-n);return d};
+const sod=d=>{d=new Date(d);d.setHours(0,0,0,0);return d},eod=d=>{d=new Date(d);d.setHours(23,59,59,999);return d};
+const T=en=>en;
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const cq=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
