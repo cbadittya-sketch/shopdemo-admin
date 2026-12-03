@@ -2,6 +2,7 @@
 let DL=null;(async()=>{try{if(window.claude&&claude.use)DL=await claude.use('downloads')}catch(e){DL=null}})();
 async function saveFile(name,data,fallback){
   if(DL){try{await DL.save({filename:name,data});toast('Saved '+name);return}catch(e){if(e&&e.code=='declined')return;if(e&&e.code=='rate_limited'){toast('A save is already waiting for your confirmation');return}}}
+  try{const u=URL.createObjectURL(new Blob([data],{type:/\.html$/.test(name)?'text/html':/\.json$/.test(name)?'application/json':'text/csv'})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Downloaded '+name);return}catch(e){}
   fallback&&fallback();
 }
 const csvOf=(head,rows)=>[head.join(','),...rows.map(r=>r.map(cq).join(','))].join('\n');
