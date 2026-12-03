@@ -1,0 +1,14 @@
+/* ---------- reports ---------- */
+V.reports=()=>{
+  const r=rangeOf(),p=prevR(r),os=orders.filter(o=>inR(o.date,r)),lv=live(os),lp=live(orders.filter(o=>inR(o.date,p)));
+  const bars=(rows,money=1)=>{const m=Math.max(...rows.map(x=>x[1]),1);return rows.filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).map(x=>`<div class="bar" style="grid-template-columns:130px minmax(0,1fr) 100px"><span>${esc(x[0])}</span><span class="t"><i style="width:${x[1]/m*100}%"></i></span><span class="num">${money?tk(x[1]):x[1].toLocaleString()}</span></div>`).join('')||'<p class="sub">No sales in this range.</p>'};
+  const G=a=>sum(a.map(o=>o.sub)),N=a=>sum(a.map(o=>o.total)),D=a=>sum(a.map(o=>o.disc)),S=a=>sum(a.map(o=>o.ship)),E=a=>earned(a);
+  const cat=catRev(os),ch=['Website','Mobile app','Facebook shop','POS'].map(c=>[c,N(lv.filter(o=>o.channel==c))]),pm=PAY.map(x=>[x,N(lv.filter(o=>o.pay==x))]);
+  const city={};lv.forEach(o=>{const c=cust(o.cid).city||REG.cities[0][0];city[c]=(city[c]||0)+o.total});
+  const tc={};lv.forEach(o=>{if(o.cid)tc[o.cid]=(tc[o.cid]||{n:0,v:0}),tc[o.cid].n++,tc[o.cid].v+=o.total});
+  const topCat=cat.slice().sort((a,b)=>b[1]-a[1])[0],topPay=pm.slice().sort((a,b)=>b[1]-a[1])[0];
+  return `<div class="ph"><div><h1>Reports</h1><p>${lv.length?`${esc(topCat[0])} brings in the most sales; ${esc(topPay[0])} is the most used payment method.`:'No sales in this range.'}</p></div><div class="pa">${rangeBar()}<button class="btn" data-a="export" data-v="orders">Export</button></div></div>`
+  +kpis([['Gross sales',tk(G(lv)),delta(G(lv),G(lp))],['Discounts',tk(D(lv)),delta(D(lv),D(lp),1)],['Delivery charges',tk(S(lv)),delta(S(lv),S(lp))],['Net sales',tk(N(lv)),delta(N(lv),N(lp))],['Gross profit',tk(E(os)),delta(E(os)+expected(os),(q=>E(q)+expected(q))(orders.filter(o=>inR(o.date,p))))+expLine(os)],['Cancelled orders',os.filter(o=>o.status=='Cancelled').length.toLocaleString()]])
+  +`<div class="g2" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><section class="card"><h2>Sales by category</h2><p class="sub">${rangeLabel(r)}</p>${bars(cat)}</section><section class="card"><h2>Sales by payment method</h2>${bars(pm)}<h2 style="margin-top:18px">Sales by channel</h2>${bars(ch)}</section></div>
+  <div class="g2" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><section class="card"><h2>Sales by city</h2>${bars(Object.entries(city).slice(0,99))}</section><section class="card"><h2>Top customers</h2><p class="sub">${rangeLabel(r)}</p>${Object.entries(tc).sort((a,b)=>b[1].v-a[1].v).slice(0,6).map(([id,x])=>{const c=cust(+id);return `<div class="li"><div class="av">${esc(c.name.split(' ').map(w=>w[0]).join(''))}</div><div style="flex:1"><button class="lk" data-a="cust" data-v="${c.id}">${esc(c.name)}</button><div class="sub">${x.n} order${x.n>1?'s':''} · ${esc(c.city)}</div></div><b class="num">${tk(x.v)}</b></div>`}).join('')||'<p class="sub">No customers in this range.</p>'}</section></div>`;
+};
